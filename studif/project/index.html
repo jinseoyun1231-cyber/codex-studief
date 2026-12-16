@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudieF · 학습 일정</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="planner">
+    <div class="planner-top">
+      <header class="page-header">
+        <h1>StudieF</h1>
+        <p class="summary" aria-live="polite">
+          남은 일정 <strong id="remaining-count">0</strong>개
+        </p>
+      </header>
+
+      <form id="schedule-form" class="schedule-form">
+        <div class="field title-field">
+          <label for="schedule-title">일정 제목</label>
+          <input id="schedule-title" placeholder="예: 수학 문제집 3쪽" aria-describedby="title-error">
+          <p id="title-error" class="error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label id="subject-label" for="schedule-subject">과목 <span>(선택)</span></label>
+          <div class="dropdown">
+            <input id="schedule-subject" placeholder="예: 수학" autocomplete="off"
+                   role="combobox" aria-expanded="false" aria-controls="subject-options"
+                   aria-autocomplete="list">
+            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+            <div class="dropdown-menu" hidden>
+              <ul id="subject-options" class="dropdown-options" role="listbox" aria-labelledby="subject-label"></ul>
+              <p class="dropdown-empty" role="status" hidden>입력한 과목을 그대로 사용할 수 있어요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="schedule-due-date">마감일</label>
+          <input id="schedule-due-date" type="date" required>
+        </div>
+        <button class="add-button" type="submit">일정 추가</button>
+      </form>
+      <p id="storage-error" class="error" role="alert"></p>
+
+      <div class="schedule-heading">
+        <h2 id="list-heading">공부할 일정</h2>
+        <div class="schedule-controls">
+          <div class="schedule-control">
+            <label id="grouping-label" for="schedule-grouping">정렬 기준</label>
+            <div class="dropdown">
+              <input id="schedule-grouping" autocomplete="off" role="combobox"
+                     aria-expanded="false" aria-controls="grouping-options" aria-autocomplete="list">
+              <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              <div class="dropdown-menu" hidden>
+                <ul id="grouping-options" class="dropdown-options" role="listbox" aria-labelledby="grouping-label"></ul>
+                <p class="dropdown-empty" role="status" hidden>일치하는 정렬 기준이 없어요.</p>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-control">
+            <label id="filter-label" for="schedule-filter">필터</label>
+            <div class="dropdown">
+              <input id="schedule-filter" autocomplete="off" role="combobox"
+                     aria-expanded="false" aria-controls="filter-options" aria-autocomplete="list">
+              <span class="dropdown-chevron" aria-hidden="true">▾</span>
+              <div class="dropdown-menu" hidden>
+                <ul id="filter-options" class="dropdown-options" role="listbox" aria-labelledby="filter-label"></ul>
+                <p class="dropdown-empty" role="status" hidden>일치하는 필터가 없어요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="schedule-board" aria-labelledby="list-heading">
+      <p id="empty-message" class="empty-message">추가한 일정이 없어요.</p>
+      <div id="schedule-list" class="schedule-groups"></div>
+    </section>
+  </main>
+</body>
+</html>
